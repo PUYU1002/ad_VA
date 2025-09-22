@@ -1,0 +1,221 @@
+{
+  "test_summary": {
+    "timestamp": "2025-09-22 02:43:52",
+    "base_url": "http://localhost:8000",
+    "total_tests": 8,
+    "passed_tests": 8,
+    "failed_tests": 0
+  },
+  "detailed_results": {
+    "health_check": {
+      "success": true,
+      "status_code": 200,
+      "response": {
+        "status": "healthy",
+        "timestamp": "2025-09-22T02:43:22.291933"
+      }
+    },
+    "cases_overview": {
+      "success": true,
+      "status_code": 200,
+      "load_time": 2.466,
+      "response_size": 4784928,
+      "total_cases": 1000,
+      "sample_case_keys": [
+        "gid",
+        "title",
+        "document_no",
+        "punishment_date",
+        "punishment_object",
+        "punish_organ",
+        "enforcement_level",
+        "punishment_type",
+        "url",
+        "check_fulltext",
+        "original_region",
+        "province",
+        "city",
+        "geo_match_type",
+        "original_laws",
+        "law_articles",
+        "main_law",
+        "ad_content",
+        "ad_platform",
+        "ad_account",
+        "ad_modality",
+        "ad_type",
+        "product_category",
+        "violation_keywords",
+        "violation_types",
+        "original_amount",
+        "penalty_amount",
+        "penalty_unit",
+        "amount_type"
+      ]
+    },
+    "case_detail": {
+      "success": true,
+      "status_code": 200,
+      "case_id": "37154696928484721",
+      "load_time": 2.1,
+      "case_data_keys": [
+        "gid",
+        "title",
+        "document_no",
+        "punishment_date",
+        "punishment_object",
+        "punish_organ",
+        "enforcement_level",
+        "punishment_type",
+        "url",
+        "check_fulltext",
+        "original_region",
+        "province",
+        "city",
+        "geo_match_type",
+        "original_laws",
+        "law_articles",
+        "main_law",
+        "ad_content",
+        "ad_platform",
+        "ad_account",
+        "ad_modality",
+        "ad_type",
+        "product_category",
+        "violation_keywords",
+        "violation_types",
+        "original_amount",
+        "penalty_amount",
+        "penalty_unit",
+        "amount_type"
+      ],
+      "has_basic_info": true,
+      "has_geographic_info": true
+    },
+    "statistics_overview": {
+      "success": true,
+      "status_code": 200,
+      "load_time": 2.09,
+      "total_cases": 1000,
+      "total_amount": 2227.432,
+      "avg_amount": 2.227432,
+      "categories": [
+        "basic_info",
+        "geographic_info",
+        "legal_basis",
+        "penalty_info",
+        "ad_content",
+        "violation_info"
+      ]
+    },
+    "category_data": {
+      "basic_info": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.091,
+        "category_name": "基本信息",
+        "fields_count": 10
+      },
+      "penalty_info": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.075,
+        "category_name": "处罚信息",
+        "fields_count": 4
+      },
+      "ad_content": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.06,
+        "category_name": "广告信息",
+        "fields_count": 6
+      },
+      "violation_info": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.057,
+        "category_name": "违规信息",
+        "fields_count": 2
+      }
+    },
+    "field_distribution": {
+      "province": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.039,
+        "field": "province",
+        "total": 1000,
+        "unique_count": 30,
+        "distribution_keys": [
+          "浙江省",
+          "广东省",
+          "北京市",
+          "福建省",
+          "河北省"
+        ]
+      },
+      "enforcement_level": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.019,
+        "field": "enforcement_level",
+        "total": 1000,
+        "unique_count": 4,
+        "distribution_keys": [
+          "区/县级",
+          "市级",
+          "省级",
+          "None"
+        ]
+      },
+      "penalty_amount": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.128,
+        "field": "penalty_amount",
+        "total": 1000,
+        "unique_count": 187,
+        "distribution_keys": [
+          "-0.13-12.54",
+          "12.54-25.08",
+          "25.08-37.62",
+          "37.62-50.16",
+          "50.16-62.70"
+        ]
+      },
+      "ad_platform": {
+        "success": true,
+        "status_code": 200,
+        "load_time": 2.066,
+        "field": "ad_platform",
+        "total": 1000,
+        "unique_count": 247,
+        "distribution_keys": [
+          "微信公众号",
+          "拼多多",
+          "抖音",
+          "天猫平台",
+          "美团平台"
+        ]
+      }
+    },
+    "cross_relationship": {
+      "success": true,
+      "status_code": 200,
+      "load_time": 2.224,
+      "field1": "province",
+      "field2": "enforcement_level",
+      "crosstab_shape": [
+        30,
+        4
+      ]
+    },
+    "search_cases": {
+      "success": true,
+      "status_code": 200,
+      "load_time": 2.165,
+      "total_results": 258,
+      "sample_results": 258
+    }
+  }
+}

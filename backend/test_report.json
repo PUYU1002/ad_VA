@@ -1,0 +1,1102 @@
+{
+  "test_summary": {
+    "timestamp": "2025-09-22 01:57:56",
+    "data_source": "json",
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0
+  },
+  "detailed_results": {
+    "csv_loading": {
+      "success": true,
+      "load_time": 0.06,
+      "total_records": 1000,
+      "total_columns": 41,
+      "columns": [
+        "gid",
+        "title",
+        "document_no",
+        "punishment_date",
+        "punishment_object",
+        "punish_organ",
+        "enforcement_level",
+        "punishment_type",
+        "url",
+        "check_fulltext",
+        "province",
+        "city",
+        "original_region",
+        "geo_match_type",
+        "original_laws",
+        "law_articles",
+        "original_amount",
+        "standardized_amount",
+        "amount_type",
+        "ad_content",
+        "ad_platform",
+        "ad_account",
+        "ad_modality",
+        "ad_type",
+        "product_category",
+        "violation_keywords",
+        "violation_types",
+        "created_at",
+        "updated_at",
+        "law_articles_text",
+        "law_articles_count",
+        "main_law",
+        "ad_modality_text",
+        "ad_type_text",
+        "violation_types_text",
+        "violation_types_count",
+        "violation_keywords_text",
+        "violation_keywords_count",
+        "penalty_amount",
+        "penalty_amount_original",
+        "penalty_unit"
+      ],
+      "memory_usage": "6.12 MB",
+      "dtypes": {
+        "gid": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1000
+        },
+        "title": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1000
+        },
+        "document_no": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 995
+        },
+        "punishment_date": {
+          "dtype": "datetime64[ns]",
+          "null_count": 1,
+          "null_ratio": 0.001,
+          "unique_count": 607
+        },
+        "punishment_object": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 966
+        },
+        "punish_organ": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 455
+        },
+        "enforcement_level": {
+          "dtype": "string",
+          "null_count": 2,
+          "null_ratio": 0.002,
+          "unique_count": 3
+        },
+        "punishment_type": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 6
+        },
+        "url": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1000
+        },
+        "check_fulltext": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 999
+        },
+        "province": {
+          "dtype": "string",
+          "null_count": 1,
+          "null_ratio": 0.001,
+          "unique_count": 29
+        },
+        "city": {
+          "dtype": "string",
+          "null_count": 1,
+          "null_ratio": 0.001,
+          "unique_count": 149
+        },
+        "original_region": {
+          "dtype": "string",
+          "null_count": 1,
+          "null_ratio": 0.001,
+          "unique_count": 383
+        },
+        "geo_match_type": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3
+        },
+        "original_laws": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 629
+        },
+        "law_articles": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 600
+        },
+        "original_amount": {
+          "dtype": "object",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 245
+        },
+        "standardized_amount": {
+          "dtype": "float64",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 186
+        },
+        "amount_type": {
+          "dtype": "string",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 1
+        },
+        "ad_content": {
+          "dtype": "string",
+          "null_count": 9,
+          "null_ratio": 0.009,
+          "unique_count": 930
+        },
+        "ad_platform": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 247
+        },
+        "ad_account": {
+          "dtype": "string",
+          "null_count": 179,
+          "null_ratio": 0.179,
+          "unique_count": 799
+        },
+        "ad_modality": {
+          "dtype": "string",
+          "null_count": 34,
+          "null_ratio": 0.034,
+          "unique_count": 7
+        },
+        "ad_type": {
+          "dtype": "string",
+          "null_count": 27,
+          "null_ratio": 0.027,
+          "unique_count": 10
+        },
+        "product_category": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 22
+        },
+        "violation_keywords": {
+          "dtype": "string",
+          "null_count": 12,
+          "null_ratio": 0.012,
+          "unique_count": 798
+        },
+        "violation_types": {
+          "dtype": "string",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 83
+        },
+        "created_at": {
+          "dtype": "datetime64[ns]",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3
+        },
+        "updated_at": {
+          "dtype": "datetime64[ns]",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3
+        },
+        "law_articles_text": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 600
+        },
+        "law_articles_count": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 18
+        },
+        "main_law": {
+          "dtype": "string",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 24
+        },
+        "ad_modality_text": {
+          "dtype": "object",
+          "null_count": 34,
+          "null_ratio": 0.034,
+          "unique_count": 7
+        },
+        "ad_type_text": {
+          "dtype": "object",
+          "null_count": 27,
+          "null_ratio": 0.027,
+          "unique_count": 10
+        },
+        "violation_types_text": {
+          "dtype": "object",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 83
+        },
+        "violation_types_count": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 4
+        },
+        "violation_keywords_text": {
+          "dtype": "object",
+          "null_count": 12,
+          "null_ratio": 0.012,
+          "unique_count": 798
+        },
+        "violation_keywords_count": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 14
+        },
+        "penalty_amount": {
+          "dtype": "float64",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 186
+        },
+        "penalty_amount_original": {
+          "dtype": "object",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 245
+        },
+        "penalty_unit": {
+          "dtype": "string",
+          "null_count": 3,
+          "null_ratio": 0.003,
+          "unique_count": 1
+        }
+      },
+      "key_fields": {
+        "gid": {
+          "count": 1000,
+          "sample_values": [
+            37154696928484721,
+            37154696929691797,
+            37154696929736175
+          ],
+          "dtype": "int64"
+        },
+        "province": {
+          "count": 999,
+          "sample_values": [
+            "浙江省",
+            "浙江省",
+            "浙江省"
+          ],
+          "dtype": "string"
+        },
+        "city": {
+          "count": 999,
+          "sample_values": [
+            "杭州市",
+            "杭州市",
+            "杭州市"
+          ],
+          "dtype": "string"
+        },
+        "penalty_amount": {
+          "count": 997,
+          "sample_values": [
+            0.3,
+            0.0,
+            2.4
+          ],
+          "dtype": "float64"
+        },
+        "enforcement_level": {
+          "count": 998,
+          "sample_values": [
+            "区/县级",
+            "区/县级",
+            "区/县级"
+          ],
+          "dtype": "string"
+        }
+      }
+    },
+    "json_loading": {
+      "single_files": [
+        {
+          "file": "37154696928484721.json",
+          "success": true,
+          "load_time": 0.001,
+          "keys": [
+            "gid",
+            "basic_info",
+            "geographic_info",
+            "legal_basis",
+            "penalty_info",
+            "ad_content",
+            "violation_info"
+          ],
+          "gid": "N/A"
+        },
+        {
+          "file": "37154696929691797.json",
+          "success": true,
+          "load_time": 0.0,
+          "keys": [
+            "gid",
+            "basic_info",
+            "geographic_info",
+            "legal_basis",
+            "penalty_info",
+            "ad_content",
+            "violation_info"
+          ],
+          "gid": "N/A"
+        },
+        {
+          "file": "37154696929736175.json",
+          "success": true,
+          "load_time": 0.0,
+          "keys": [
+            "gid",
+            "basic_info",
+            "geographic_info",
+            "legal_basis",
+            "penalty_info",
+            "ad_content",
+            "violation_info"
+          ],
+          "gid": "N/A"
+        },
+        {
+          "file": "37154696929856390.json",
+          "success": true,
+          "load_time": 0.0,
+          "keys": [
+            "gid",
+            "basic_info",
+            "geographic_info",
+            "legal_basis",
+            "penalty_info",
+            "ad_content",
+            "violation_info"
+          ],
+          "gid": "N/A"
+        },
+        {
+          "file": "37154696933107376.json",
+          "success": true,
+          "load_time": 0.0,
+          "keys": [
+            "gid",
+            "basic_info",
+            "geographic_info",
+            "legal_basis",
+            "penalty_info",
+            "ad_content",
+            "violation_info"
+          ],
+          "gid": "N/A"
+        }
+      ],
+      "overview": {
+        "success": true,
+        "load_time": 0.16,
+        "total_records": 997,
+        "total_columns": 29,
+        "columns": [
+          "gid",
+          "title",
+          "document_no",
+          "punishment_date",
+          "punishment_object",
+          "punish_organ",
+          "enforcement_level",
+          "punishment_type",
+          "url",
+          "check_fulltext",
+          "original_region",
+          "province",
+          "city",
+          "geo_match_type",
+          "original_laws",
+          "law_articles",
+          "main_law",
+          "ad_content",
+          "ad_platform",
+          "ad_account",
+          "ad_modality",
+          "ad_type",
+          "product_category",
+          "violation_keywords",
+          "violation_types",
+          "original_amount",
+          "penalty_amount",
+          "penalty_unit",
+          "amount_type"
+        ],
+        "memory_usage": "5.14 MB",
+        "dtypes": {
+          "gid": {
+            "dtype": "int64",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 1
+          },
+          "title": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 997
+          },
+          "document_no": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 992
+          },
+          "punishment_date": {
+            "dtype": "datetime64[ns]",
+            "null_count": 1,
+            "null_ratio": 0.001,
+            "unique_count": 606
+          },
+          "punishment_object": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 964
+          },
+          "punish_organ": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 454
+          },
+          "enforcement_level": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 4
+          },
+          "punishment_type": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 6
+          },
+          "url": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 997
+          },
+          "check_fulltext": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 996
+          },
+          "original_region": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 383
+          },
+          "province": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 30
+          },
+          "city": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 150
+          },
+          "geo_match_type": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 3
+          },
+          "original_laws": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 628
+          },
+          "law_articles": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 599
+          },
+          "main_law": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 1
+          },
+          "ad_content": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 929
+          },
+          "ad_platform": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 246
+          },
+          "ad_account": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 800
+          },
+          "ad_modality": {
+            "dtype": "string",
+            "null_count": 33,
+            "null_ratio": 0.033,
+            "unique_count": 7
+          },
+          "ad_type": {
+            "dtype": "string",
+            "null_count": 27,
+            "null_ratio": 0.027,
+            "unique_count": 9
+          },
+          "product_category": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 22
+          },
+          "violation_keywords": {
+            "dtype": "string",
+            "null_count": 12,
+            "null_ratio": 0.012,
+            "unique_count": 796
+          },
+          "violation_types": {
+            "dtype": "string",
+            "null_count": 3,
+            "null_ratio": 0.003,
+            "unique_count": 83
+          },
+          "original_amount": {
+            "dtype": "object",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 245
+          },
+          "penalty_amount": {
+            "dtype": "float64",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 187
+          },
+          "penalty_unit": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 1
+          },
+          "amount_type": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "unique_count": 1
+          }
+        }
+      }
+    },
+    "data_standardization": {
+      "case_standardization": {
+        "original_keys": [
+          "gid",
+          "basic_info",
+          "geographic_info",
+          "legal_basis",
+          "penalty_info",
+          "ad_content",
+          "violation_info"
+        ],
+        "standardized_keys": [
+          "gid",
+          "title",
+          "document_no",
+          "punishment_date",
+          "punishment_object",
+          "punish_organ",
+          "enforcement_level",
+          "punishment_type",
+          "url",
+          "check_fulltext",
+          "original_region",
+          "province",
+          "city",
+          "geo_match_type",
+          "original_laws",
+          "law_articles",
+          "main_law",
+          "ad_content",
+          "ad_platform",
+          "ad_account",
+          "ad_modality",
+          "ad_type",
+          "product_category",
+          "violation_keywords",
+          "violation_types",
+          "original_amount",
+          "penalty_amount",
+          "penalty_unit",
+          "amount_type"
+        ],
+        "field_types": {
+          "gid": {
+            "type": "int",
+            "value": "0"
+          },
+          "title": {
+            "type": "str",
+            "value": "浙江云开亚美大药房连锁有限公司其他广告违法行为案(杭西市管市监处〔2016〕638号)"
+          },
+          "document_no": {
+            "type": "str",
+            "value": "杭西市管市监处〔2016〕638号"
+          },
+          "punishment_date": {
+            "type": "str",
+            "value": "2016.02.09"
+          },
+          "punishment_object": {
+            "type": "str",
+            "value": "浙江云开亚美大药房连锁有限公司"
+          },
+          "punish_organ": {
+            "type": "str",
+            "value": "【杭州市西湖区市场监督管理局】杭州市西湖区市场监管局"
+          },
+          "enforcement_level": {
+            "type": "str",
+            "value": "区/县级"
+          },
+          "punishment_type": {
+            "type": "str",
+            "value": "罚款、没收违法所得、没收非法财物"
+          },
+          "url": {
+            "type": "str",
+            "value": "https://www.pkulaw.com/apy/9445d6e6deb7c9d2869b01e7004b54ffd93f5fa6e1b3eec6bdfb.html?way=listView"
+          },
+          "check_fulltext": {
+            "type": "str",
+            "value": "杭州市西湖区市场监督管理局行政处罚决定书文号：杭西市管市监处〔2016〕638号；案件名称：浙江云开亚美大药房连锁有限公司其他广告违法行为案；被处罚对象名称：浙江云开亚美大药房连锁有限公司；被处罚单位..."
+          },
+          "original_region": {
+            "type": "str",
+            "value": "浙江省杭州市西湖区"
+          },
+          "province": {
+            "type": "str",
+            "value": "浙江省"
+          },
+          "city": {
+            "type": "str",
+            "value": "杭州市"
+          },
+          "geo_match_type": {
+            "type": "str",
+            "value": "精确匹配"
+          },
+          "original_laws": {
+            "type": "str",
+            "value": "中华人民共和国广告法第7条第2款#中华人民共和国广告法第7条第2款#中华人民共和国广告法第19条#中华人民共和国广告法第39条#中华人民共和国广告法第41条"
+          },
+          "law_articles": {
+            "type": "list",
+            "value": "['中华人民共和国广告法第7条第2款', '中华人民共和国广告法第19条', '中华人民共和国广告法第39条', '中华人民共和国广告法第41条']"
+          },
+          "main_law": {
+            "type": "str",
+            "value": ""
+          },
+          "ad_content": {
+            "type": "str",
+            "value": "['来自欧盟最严苛的认证，100%安全有效', '来自全球的真实体验', '著名美国皮肤美容医生', '效果可见有证可循', 'Leslie…为美国著名皮肤美容医生，……致力于美容医学的研究']"
+          },
+          "ad_platform": {
+            "type": "str",
+            "value": "京东商城"
+          },
+          "ad_account": {
+            "type": "str",
+            "value": "云开亚美大药房旗舰店"
+          },
+          "ad_modality": {
+            "type": "list",
+            "value": "['文字']"
+          },
+          "ad_type": {
+            "type": "list",
+            "value": "['软文广告']"
+          },
+          "product_category": {
+            "type": "str",
+            "value": "保健食品"
+          },
+          "violation_keywords": {
+            "type": "list",
+            "value": "['100%安全有效', '效果可见有证可循', '著名美国皮肤美容医生']"
+          },
+          "violation_types": {
+            "type": "list",
+            "value": "['3.1-绝对用语', '3.2-夸大陈述', '5.1-混淆品类']"
+          },
+          "original_amount": {
+            "type": "str",
+            "value": "0.30万元"
+          },
+          "penalty_amount": {
+            "type": "float",
+            "value": "0.3"
+          },
+          "penalty_unit": {
+            "type": "str",
+            "value": "万元"
+          },
+          "amount_type": {
+            "type": "str",
+            "value": "万元"
+          }
+        }
+      },
+      "dataframe_numeric": {
+        "gid": {
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "null_count": 0
+        },
+        "penalty_amount": {
+          "dtype": "float64",
+          "min": 0.0,
+          "max": 125.4,
+          "mean": 2.234134403209629,
+          "null_count": 0
+        }
+      },
+      "dataframe_dates": {
+        "punishment_date": {
+          "dtype": "datetime64[ns]",
+          "count": 996,
+          "sample_values": [
+            "2016-02-09",
+            "2015-10-09",
+            "2015-10-30"
+          ]
+        }
+      }
+    },
+    "api_endpoints": {
+      "overview_loading": {
+        "success": true,
+        "load_time": 0.146,
+        "records": 997,
+        "columns": 29
+      },
+      "categories": {
+        "basic_info": {
+          "name": "基本信息",
+          "fields": [
+            {
+              "field": "gid",
+              "count": 997,
+              "unique_count": 1,
+              "dtype": "int64"
+            },
+            {
+              "field": "title",
+              "count": 997,
+              "unique_count": 997,
+              "dtype": "string"
+            },
+            {
+              "field": "document_no",
+              "count": 997,
+              "unique_count": 992,
+              "dtype": "string"
+            },
+            {
+              "field": "punishment_object",
+              "count": 997,
+              "unique_count": 964,
+              "dtype": "string"
+            },
+            {
+              "field": "punish_organ",
+              "count": 997,
+              "unique_count": 454,
+              "dtype": "string"
+            },
+            {
+              "field": "enforcement_level",
+              "count": 997,
+              "unique_count": 4,
+              "dtype": "string"
+            },
+            {
+              "field": "punishment_type",
+              "count": 997,
+              "unique_count": 6,
+              "dtype": "string"
+            },
+            {
+              "field": "punishment_date",
+              "count": 996,
+              "unique_count": 606,
+              "dtype": "datetime64[ns]"
+            },
+            {
+              "field": "url",
+              "count": 997,
+              "unique_count": 997,
+              "dtype": "string"
+            },
+            {
+              "field": "check_fulltext",
+              "count": 997,
+              "unique_count": 996,
+              "dtype": "string"
+            }
+          ]
+        },
+        "geographic_info": {
+          "name": "地理信息",
+          "fields": [
+            {
+              "field": "province",
+              "count": 997,
+              "unique_count": 30,
+              "dtype": "string"
+            },
+            {
+              "field": "city",
+              "count": 997,
+              "unique_count": 150,
+              "dtype": "string"
+            },
+            {
+              "field": "original_region",
+              "count": 997,
+              "unique_count": 383,
+              "dtype": "string"
+            },
+            {
+              "field": "geo_match_type",
+              "count": 997,
+              "unique_count": 3,
+              "dtype": "string"
+            }
+          ]
+        },
+        "legal_basis": {
+          "name": "法律依据",
+          "fields": [
+            {
+              "field": "original_laws",
+              "count": 997,
+              "unique_count": 628,
+              "dtype": "string"
+            },
+            {
+              "field": "law_articles",
+              "count": 997,
+              "unique_count": 599,
+              "dtype": "string"
+            },
+            {
+              "field": "main_law",
+              "count": 997,
+              "unique_count": 1,
+              "dtype": "string"
+            }
+          ]
+        },
+        "penalty_info": {
+          "name": "处罚信息",
+          "fields": [
+            {
+              "field": "original_amount",
+              "count": 997,
+              "unique_count": 245,
+              "dtype": "object"
+            },
+            {
+              "field": "penalty_amount",
+              "count": 997,
+              "unique_count": 187,
+              "dtype": "float64"
+            },
+            {
+              "field": "penalty_unit",
+              "count": 997,
+              "unique_count": 1,
+              "dtype": "string"
+            },
+            {
+              "field": "amount_type",
+              "count": 997,
+              "unique_count": 1,
+              "dtype": "string"
+            }
+          ]
+        },
+        "ad_content": {
+          "name": "广告信息",
+          "fields": [
+            {
+              "field": "ad_content",
+              "count": 997,
+              "unique_count": 929,
+              "dtype": "string"
+            },
+            {
+              "field": "ad_platform",
+              "count": 997,
+              "unique_count": 246,
+              "dtype": "string"
+            },
+            {
+              "field": "ad_account",
+              "count": 997,
+              "unique_count": 800,
+              "dtype": "string"
+            },
+            {
+              "field": "ad_modality",
+              "count": 964,
+              "unique_count": 7,
+              "dtype": "string"
+            },
+            {
+              "field": "ad_type",
+              "count": 970,
+              "unique_count": 9,
+              "dtype": "string"
+            },
+            {
+              "field": "product_category",
+              "count": 997,
+              "unique_count": 22,
+              "dtype": "string"
+            }
+          ]
+        },
+        "violation_info": {
+          "name": "违规信息",
+          "fields": [
+            {
+              "field": "violation_keywords",
+              "count": 985,
+              "unique_count": 796,
+              "dtype": "string"
+            },
+            {
+              "field": "violation_types",
+              "count": 994,
+              "unique_count": 83,
+              "dtype": "string"
+            }
+          ]
+        }
+      },
+      "case_loading": {
+        "success": true,
+        "case_id": "37154696928484721",
+        "load_time": 0.0,
+        "fields": [
+          "gid",
+          "title",
+          "document_no",
+          "punishment_date",
+          "punishment_object",
+          "punish_organ",
+          "enforcement_level",
+          "punishment_type",
+          "url",
+          "check_fulltext",
+          "original_region",
+          "province",
+          "city",
+          "geo_match_type",
+          "original_laws",
+          "law_articles",
+          "main_law",
+          "ad_content",
+          "ad_platform",
+          "ad_account",
+          "ad_modality",
+          "ad_type",
+          "product_category",
+          "violation_keywords",
+          "violation_types",
+          "original_amount",
+          "penalty_amount",
+          "penalty_unit",
+          "amount_type"
+        ]
+      }
+    },
+    "performance": {
+      "csv_loading": {
+        "time": 0.065,
+        "records_per_second": 15378.9
+      },
+      "json_loading": {
+        "time": 0.173,
+        "records_per_second": 5748.57
+      },
+      "memory_usage": {
+        "csv_mb": 6.12,
+        "json_mb": 5.14
+      }
+    }
+  }
+}
