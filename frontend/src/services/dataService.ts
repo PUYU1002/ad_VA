@@ -47,6 +47,14 @@ export class DataService {
     return apiClient.get(`/analysis/cross-relationship?field1=${field1}&field2=${field2}`);
   }
 
+  // 获取自定义交叉关系分析
+  static async getCrossRelationshipAnalysis(fields, filters = {}) {
+    return apiClient.post('/analysis/cross-relationship', {
+      fields,
+      filters
+    });
+  }
+
   // 健康检查
   static async healthCheck() {
     return apiClient.get('/health');

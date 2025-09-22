@@ -728,6 +728,237 @@ async def get_cross_relationship(field1: str, field2: str):
         raise HTTPException(status_code=500, detail="Failed to get cross-relationship")
 
 
+@app.post("/api/analysis/cross-relationship")
+async def get_cross_relationship_analysis_custom(
+    fields: List[str], filters: Optional[Dict[str, Any]] = None
+):
+    """获取自定义交叉关系分析数据"""
+    try:
+        df = get_overview_data()
+
+        # 应用筛选条件
+        if filters:
+            for field, value in filters.items():
+                if field == "timeRange" and value is not None:
+                    # 时间范围筛选逻辑
+                    if "punishment_date" in df.columns:
+                        df = df[df["punishment_date"].notna()]
+                        if (
+                            isinstance(value, dict)
+                            and "start" in value
+                            and "end" in value
+                        ):
+                            # 根据百分比筛选时间范围
+                            start_percent = value["start"]
+                            end_percent = value["end"]
+
+                            # 获取时间范围
+                            df_sorted = df.sort_values("punishment_date")
+                            total_count = len(df_sorted)
+
+                            if total_count > 0:
+                                start_idx = int((start_percent / 100) * total_count)
+                                end_idx = int((end_percent / 100) * total_count)
+
+                                # 确保索引在有效范围内
+                                start_idx = max(0, min(start_idx, total_count - 1))
+                                end_idx = max(start_idx, min(end_idx, total_count - 1))
+
+                                df = df_sorted.iloc[start_idx : end_idx + 1]
+                elif field in df.columns and value is not None:
+                    if isinstance(value, (list, tuple)) and len(value) == 2:
+                        # 范围筛选
+                        df = df[(df[field] >= value[0]) & (df[field] <= value[1])]
+                    else:
+                        # 精确匹配
+                        df = df[df[field] == value]
+
+        # 根据字段类型生成不同的分析结果
+        result = {
+            "total": len(df),
+            "fields": fields,
+            "analysis_type": "cross_relationship",
+        }
+
+        if len(fields) == 2:
+            # 两个字段的交叉分析
+            field1, field2 = fields
+
+            if field1 in df.columns and field2 in df.columns:
+                # 处理包含处罚金额的交叉分析
+                if field1 == "penalty_amount" or field2 == "penalty_amount":
+                    result.update(
+                        process_penalty_amount_cross_analysis(df, field1, field2)
+                    )
+                # 处理JSON字段的交叉分析
+                elif field1 in [
+                    "violation_types",
+                    "ad_type",
+                    "ad_modality",
+                    "law_articles",
+                    "violation_keywords",
+                ] or field2 in [
+                    "violation_types",
+                    "ad_type",
+                    "ad_modality",
+                    "law_articles",
+                    "violation_keywords",
+                ]:
+                    result.update(process_json_field_cross_analysis(df, field1, field2))
+                else:
+                    result.update(
+                        process_regular_field_cross_analysis(df, field1, field2)
+                    )
+            else:
+                raise HTTPException(
+                    status_code=400, detail=f"字段 {field1} 或 {field2} 不存在"
+                )
+        else:
+            raise HTTPException(status_code=400, detail="目前只支持两个字段的交叉分析")
+
+        return result
+
+    except Exception as e:
+        logger.error(f"Error in custom cross-relationship analysis: {e}")
+        raise HTTPException(status_code=500, detail="自定义交叉关系分析失败")
+
+
+def process_json_field_cross_analysis(df, field1, field2):
+    """处理JSON字段的交叉分析"""
+    relationships = []
+
+    # 解析JSON字段
+    for _, row in df.iterrows():
+        val1 = row[field1]
+        val2 = row[field2]
+
+        if pd.isna(val1) or pd.isna(val2) or val1 == "" or val2 == "":
+            continue
+
+        try:
+            # 解析JSON字段
+            items1 = parse_json_field(str(val1))
+            items2 = parse_json_field(str(val2))
+
+            # 生成所有组合
+            for item1 in items1:
+                for item2 in items2:
+                    relationships.append(
+                        {"source": str(item1), "target": str(item2), "value": 1}
+                    )
+        except Exception as e:
+            print(f"Error processing row: {e}")
+            continue
+
+    # 聚合相同的关系
+    relationship_counts = {}
+    for rel in relationships:
+        key = f"{rel['source']}->{rel['target']}"
+        if key not in relationship_counts:
+            relationship_counts[key] = rel
+        else:
+            relationship_counts[key]["value"] += 1
+
+    return {
+        "relationships": list(relationship_counts.values()),
+        "unique_combinations": len(relationship_counts),
+    }
+
+
+def process_penalty_amount_cross_analysis(df, field1, field2):
+    """处理包含处罚金额的交叉分析"""
+    # 确定哪个是处罚金额字段，哪个是另一个字段
+    if field1 == "penalty_amount":
+        penalty_field = field1
+        other_field = field2
+    else:
+        penalty_field = field2
+        other_field = field1
+
+    # 创建交叉表
+    cross_table = pd.crosstab(df[other_field], df[penalty_field], dropna=False)
+
+    # 转换为箱线图数据格式
+    boxplot_data = {}
+    for other_value in cross_table.index:
+        penalty_counts = []
+        for penalty_range in cross_table.columns:
+            count = cross_table.loc[other_value, penalty_range]
+            if count > 0:
+                # 解析处罚金额范围，取中位数作为代表值
+                if "-" in penalty_range:
+                    try:
+                        min_val, max_val = map(float, penalty_range.split("-"))
+                        median_val = (min_val + max_val) / 2
+                        penalty_counts.extend([median_val] * int(count))
+                    except:
+                        continue
+
+        if penalty_counts:
+            # 计算箱线图统计值
+            penalty_counts.sort()
+            n = len(penalty_counts)
+            if n > 0:
+                q1_idx = int(n * 0.25)
+                q3_idx = int(n * 0.75)
+                boxplot_data[str(other_value)] = [
+                    min(penalty_counts),  # 最小值
+                    penalty_counts[q1_idx],  # Q1
+                    penalty_counts[int(n * 0.5)],  # 中位数
+                    penalty_counts[q3_idx],  # Q3
+                    max(penalty_counts),  # 最大值
+                ]
+
+    return {
+        "boxplot_data": boxplot_data,
+        "unique_combinations": len(boxplot_data),
+        "xAxisName": other_field,
+        "yAxisName": "处罚金额(万元)",
+    }
+
+
+def process_regular_field_cross_analysis(df, field1, field2):
+    """处理常规字段的交叉分析"""
+    # 创建交叉表
+    cross_table = pd.crosstab(df[field1], df[field2], dropna=False)
+
+    # 转换为散点图数据
+    scatter_data = []
+    for idx, row in cross_table.iterrows():
+        for col in cross_table.columns:
+            value = row[col]
+            if value > 0:
+                scatter_data.append(
+                    {
+                        "x": str(idx),
+                        "y": str(col),
+                        "value": int(value),
+                        "name": f"{idx} x {col}",
+                    }
+                )
+
+    # 转换为条形图数据
+    bar_data = []
+    for idx, row in cross_table.iterrows():
+        total = row.sum()
+        bar_data.append({"name": str(idx), "value": int(total)})
+
+    # 转换为饼图数据
+    pie_data = []
+    for col in cross_table.columns:
+        total = cross_table[col].sum()
+        pie_data.append({"name": str(col), "value": int(total)})
+
+    return {
+        "scatter_data": scatter_data,
+        "bar_data": bar_data,
+        "pie_data": pie_data,
+        "unique_combinations": len(scatter_data),
+        "xAxisName": field1,
+        "yAxisName": field2,
+    }
+
+
 @app.get("/api/search/cases")
 async def search_cases(
     q: Optional[str] = Query(None, description="搜索关键词"),
