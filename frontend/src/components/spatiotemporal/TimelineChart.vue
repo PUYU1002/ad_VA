@@ -103,12 +103,6 @@ const updateChartOption = () => {
       feature: {
         saveAsImage: {
           title: '保存为图片'
-        },
-        dataZoom: {
-          title: {
-            zoom: '区域缩放',
-            back: '区域缩放还原'
-          }
         }
       }
     },

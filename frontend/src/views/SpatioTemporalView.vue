@@ -98,9 +98,6 @@
     <div class="map-container">
       <div class="map-header">
         <h3>案例地理分布</h3>
-        <div class="map-controls">
-          <button @click="resetMapView" class="control-btn">重置视图</button>
-        </div>
       </div>
       <div class="map-content">
         <!-- 加载状态 -->

@@ -220,15 +220,7 @@ const updateMapOption = () => {
       left: 'right',
       top: 'center',
       feature: {
-        dataView: { readOnly: false },
-        restore: {},
-        saveAsImage: {},
-        dataZoom: {
-          title: {
-            zoom: '区域缩放',
-            back: '区域缩放还原'
-          }
-        }
+        saveAsImage: {}
       }
     },
     dataZoom: [
