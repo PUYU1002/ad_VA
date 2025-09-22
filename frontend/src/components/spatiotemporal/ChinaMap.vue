@@ -121,6 +121,11 @@ const initSimpleMap = () => {
       type: 'map',
       map: 'china',
       data: heatmapData.value,
+      roam: true,
+      scaleLimit: {
+        min: 0.5,
+        max: 3
+      },
       itemStyle: {
         areaColor: '#f0f0f0',
         borderColor: '#fff',
@@ -227,7 +232,10 @@ const updateMapOption = () => {
       {
         type: 'inside',
         start: 0,
-        end: 100
+        end: 100,
+        zoomOnMouseWheel: true,
+        moveOnMouseMove: true,
+        moveOnMouseWheel: false
       },
       {
         type: 'slider',
@@ -249,6 +257,11 @@ const updateMapOption = () => {
       type: 'map',
       map: 'china',
       data: heatmapData.value,
+      roam: true,
+      scaleLimit: {
+        min: 0.5,
+        max: 3
+      },
       itemStyle: {
         areaColor: '#f0f0f0',
         borderColor: '#fff',
@@ -377,11 +390,23 @@ defineExpose({
   width: 100%;
   height: 100%;
   position: relative;
+  overflow: hidden;
+  touch-action: none;
 }
 
 .map-chart {
   width: 100%;
   height: 100%;
   min-height: 400px;
+  cursor: grab;
+}
+
+.map-chart:active {
+  cursor: grabbing;
+}
+
+/* 防止地图容器与页面滚动冲突 */
+.china-map-container * {
+  touch-action: none;
 }
 </style>
