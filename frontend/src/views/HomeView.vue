@@ -207,7 +207,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { DataService } from '../services/dataService.js'
+import { DataService } from '../services/dataService.ts'
 
 const router = useRouter()
 

@@ -199,3 +199,4 @@ export interface CaseStoreActions {
   setError: (error: string | null) => void;
   clearFilters: () => void;
 }
+

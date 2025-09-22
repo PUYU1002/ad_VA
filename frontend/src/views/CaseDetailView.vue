@@ -253,7 +253,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { DataService } from '../services/dataService.js'
+import { DataService } from '../services/dataService.ts'
 import { ElCard, ElButton, ElSkeleton, ElAlert, ElTag, ElLink } from 'element-plus'
 import type { CaseData } from '../types/index'
 
