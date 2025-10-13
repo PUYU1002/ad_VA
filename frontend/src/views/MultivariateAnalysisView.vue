@@ -252,7 +252,6 @@ const timeRange = ref('all')
 const timeRangeStart = ref(0)
 const timeRangeEnd = ref(100)
 const timeRangeMin = ref(0)
-const timeRangeMax = ref(100)
 
 // 自选探索相关
 const customField1 = ref('')
@@ -358,7 +357,8 @@ const resetView = () => {
   analysisData.value = null
   errorMessage.value = ''
   timeRange.value = 'all'
-  selectedTimeRange.value = 0
+  timeRangeStart.value = 0
+  timeRangeEnd.value = 100
 }
 
 const exportAnalysis = () => {
@@ -424,7 +424,7 @@ const getChartTypeName = (chartType: string) => {
     'pie': '饼图',
     'boxplot': '箱线图'
   }
-  return chartTypeNames[chartType] || chartType
+  return chartTypeNames[chartType as keyof typeof chartTypeNames] || chartType
 }
 
 const loadAnalysisData = async () => {
@@ -476,7 +476,7 @@ const refreshAnalysis = () => {
 }
 
 const getFieldDisplayName = (field: string) => {
-  return fieldDisplayNames[field] || field
+  return fieldDisplayNames[field as keyof typeof fieldDisplayNames] || field
 }
 
 // 开始自选分析
@@ -643,6 +643,7 @@ onMounted(() => {
   background: #e4e7ed;
   outline: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .time-slider::-webkit-slider-thumb {
