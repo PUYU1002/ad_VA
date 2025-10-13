@@ -130,7 +130,6 @@
               <th>处罚金额</th>
               <th>广告平台</th>
               <th>产品品类</th>
-              <th>违规类型</th>
               <th>处罚日期</th>
               <th>操作</th>
             </tr>
@@ -150,14 +149,6 @@
               <td class="amount-cell">{{ formatAmount(case_.penalty_amount) }}</td>
               <td>{{ case_.ad_platform || '未提供' }}</td>
               <td>{{ case_.product_category || '未提供' }}</td>
-              <td class="violation-types">
-                <span v-for="type in (case_.violation_types || []).slice(0, 2)" :key="type" class="violation-tag">
-                  {{ type }}
-                </span>
-                <span v-if="(case_.violation_types || []).length > 2" class="more-indicator">
-                  +{{ (case_.violation_types || []).length - 2 }}
-                </span>
-              </td>
               <td>{{ formatDate(case_.punishment_date) }}</td>
               <td>
                 <button @click.stop="viewCaseDetail(case_.gid)" class="detail-btn">
@@ -746,7 +737,7 @@ onMounted(() => {
 
 .data-table {
   width: 100%;
-  min-width: 1600px;
+  min-width: 1400px;
   border-collapse: collapse;
   font-size: 0.875rem;
   table-layout: fixed;
@@ -777,9 +768,8 @@ onMounted(() => {
 .data-table th:nth-child(7), .data-table td:nth-child(7) { width: 120px; } /* 处罚金额 */
 .data-table th:nth-child(8), .data-table td:nth-child(8) { width: 120px; } /* 广告平台 */
 .data-table th:nth-child(9), .data-table td:nth-child(9) { width: 120px; } /* 产品品类 */
-.data-table th:nth-child(10), .data-table td:nth-child(10) { width: 200px; } /* 违规类型 */
-.data-table th:nth-child(11), .data-table td:nth-child(11) { width: 140px; } /* 处罚日期 */
-.data-table th:nth-child(12), .data-table td:nth-child(12) { width: 100px; }  /* 操作 */
+.data-table th:nth-child(10), .data-table td:nth-child(10) { width: 140px; } /* 处罚日期 */
+.data-table th:nth-child(11), .data-table td:nth-child(11) { width: 100px; }  /* 操作 */
 
 .data-table td {
   padding: 16px 12px;
@@ -856,32 +846,6 @@ onMounted(() => {
   color: white;
 }
 
-.violation-types {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 100%;
-}
-
-.violation-tag {
-  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
-  color: #374151;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  border: 1px solid #d1d5db;
-}
-
-.more-indicator {
-  color: #6b7280;
-  font-size: 0.75rem;
-  background: #f9fafb;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-weight: 500;
-  border: 1px solid #e5e7eb;
-}
 
 .detail-btn {
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
@@ -1107,9 +1071,6 @@ onMounted(() => {
     max-width: 120px;
   }
   
-  .violation-types {
-    max-width: 150px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1165,7 +1126,7 @@ onMounted(() => {
   }
   
   .data-table {
-    min-width: 1200px;
+    min-width: 800px;
   }
   
   .data-table th,
@@ -1179,9 +1140,6 @@ onMounted(() => {
     max-width: 100px;
   }
   
-  .violation-types {
-    max-width: 120px;
-  }
   
   .detail-btn {
     padding: 6px 12px;
